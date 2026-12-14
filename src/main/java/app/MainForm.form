@@ -198,6 +198,9 @@
                   </Border>
                 </Property>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton1ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -296,6 +299,9 @@
                 <Property name="text" type="java.lang.String" value="&#x41f;&#x43e;&#x440;&#x44a;&#x447;&#x430;&#x439;"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton3ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -394,6 +400,9 @@
                 <Property name="text" type="java.lang.String" value="&#x41f;&#x43e;&#x440;&#x44a;&#x447;&#x430;&#x439;"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton4ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -492,6 +501,9 @@
                 <Property name="text" type="java.lang.String" value="&#x41f;&#x43e;&#x440;&#x44a;&#x447;&#x430;&#x439;"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton5ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -590,6 +602,9 @@
                 <Property name="text" type="java.lang.String" value="&#x41f;&#x43e;&#x440;&#x44a;&#x447;&#x430;&#x439;"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton6ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -688,6 +703,9 @@
                 <Property name="text" type="java.lang.String" value="&#x41f;&#x43e;&#x440;&#x44a;&#x447;&#x430;&#x439;"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton7ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -786,6 +804,9 @@
                 <Property name="text" type="java.lang.String" value="&#x41f;&#x43e;&#x440;&#x44a;&#x447;&#x430;&#x439;"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton8ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -884,6 +905,9 @@
                 <Property name="text" type="java.lang.String" value="&#x41f;&#x43e;&#x440;&#x44a;&#x447;&#x430;&#x439;"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton9ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -982,6 +1006,9 @@
                 <Property name="text" type="java.lang.String" value="&#x41f;&#x43e;&#x440;&#x44a;&#x447;&#x430;&#x439;"/>
                 <Property name="borderPainted" type="boolean" value="false"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton10ActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>

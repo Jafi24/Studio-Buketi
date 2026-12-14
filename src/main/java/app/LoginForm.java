@@ -53,12 +53,132 @@ public class LoginForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        txtUser = new javax.swing.JTextField();
+        pwdPass = new javax.swing.JPasswordField();
+        btnLogin = new javax.swing.JButton();
+        btnRegister = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(253, 248, 250));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(115, 38, 77));
+        jLabel1.setText("Студио за ръчно изработени цветя");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(31, 81, -1, -1));
+
+        jLabel2.setText("Потребител:");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 160, -1, -1));
+
+        jLabel3.setText("Парола:");
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 210, -1, -1));
+        getContentPane().add(txtUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 160, 203, -1));
+        getContentPane().add(pwdPass, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 210, 203, -1));
+
+        btnLogin.setBackground(new java.awt.Color(216, 112, 147));
+        btnLogin.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnLogin.setForeground(new java.awt.Color(255, 255, 255));
+        btnLogin.setText("Вход");
+        btnLogin.setBorderPainted(false);
+        btnLogin.addActionListener(this::btnLoginActionPerformed);
+        getContentPane().add(btnLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(62, 250, 270, -1));
+
+        btnRegister.setBackground(new java.awt.Color(242, 232, 236));
+        btnRegister.setForeground(new java.awt.Color(115, 38, 77));
+        btnRegister.setText("Регистрация");
+        btnRegister.setBorderPainted(false);
+        btnRegister.addActionListener(this::btnRegisterActionPerformed);
+        getContentPane().add(btnRegister, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 330, -1, -1));
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(120, 120, 130));
+        jLabel5.setText("Добре дошли :)");
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 120, -1, -1));
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(120, 120, 130));
+        jLabel6.setText("  Нямаш профил? Регистрирай се:");
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 310, -1, -1));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/bouquet.png"))); // NOI18N
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, -1, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+        // TODO add your handling code here:
+        String username = txtUser.getText().trim();
+        char[] pass = pwdPass.getPassword();
+
+        try {
+            User user = userRepo.login(username, pass);
+            Arrays.fill(pass, '\0');
+            if (user == null) {
+                txtUser.setBackground(new Color(255, 205, 205));
+                pwdPass.setBackground(new Color(255, 205, 205));
+                JOptionPane.showMessageDialog(this, "Грешно потребителско име или парола!", "Грешка при вход", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            new MainForm(db, user).setVisible(true);
+            dispose();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Грешка в базата", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnLoginActionPerformed
+
+    private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
+        // TODO add your handling code here:
+        JTextField txtNewUser = new JTextField();
+        JPasswordField pwdNewPass = new JPasswordField();
+        JTextField txtFullName = new JTextField();
+        JTextField txtPhone = new JTextField();
+        JTextField txtCity = new JTextField();
+        JTextField txtAddress = new JTextField();
+
+        Object[] fields = {
+            "Потребителско име *:", txtNewUser,
+            "Парола *:", pwdNewPass,
+            "Име и фамилия *:", txtFullName,
+            "Телефон за доставка *:", txtPhone,
+            "Град *:", txtCity,
+            "Улица и номер *:", txtAddress
+        };
+
+        int res = JOptionPane.showConfirmDialog(this, fields, "Регистрация на нов профил", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (res != JOptionPane.OK_OPTION) return;
+
+        String u = txtNewUser.getText().trim();
+        String p = new String(pwdNewPass.getPassword()).trim();
+        String fn = txtFullName.getText().trim();
+        String ph = txtPhone.getText().trim();
+        String ct = txtCity.getText().trim();
+        String ad = txtAddress.getText().trim();
+
+        if (u.isEmpty() || p.isEmpty() || fn.isEmpty() || ph.isEmpty() || ct.isEmpty() || ad.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Всички полета са задължителни!", "Непълни данни", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            if (userRepo.usernameExists(u)) {
+                JOptionPane.showMessageDialog(this, "Това потребителско име вече е заето!", "Грешка", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            userRepo.registerClient(u, p, fn, ph, ct, ad);
+            txtUser.setText(u);
+            pwdPass.setText(p);
+            JOptionPane.showMessageDialog(this, "Профилът е създаден успешно! Вече можете да влезете.", "Успех", JOptionPane.INFORMATION_MESSAGE);
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Грешка в базата", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnRegisterActionPerformed
 
     /**
      * @param args the command line arguments
@@ -81,5 +201,15 @@ public class LoginForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnLogin;
+    private javax.swing.JButton btnRegister;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JPasswordField pwdPass;
+    private javax.swing.JTextField txtUser;
     // End of variables declaration//GEN-END:variables
 }
