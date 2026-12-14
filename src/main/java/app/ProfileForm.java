@@ -9,7 +9,7 @@ package app;
  * @author cana0
  */
 public class ProfileForm extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProfileForm.class.getName());
 
     /**
@@ -17,6 +17,23 @@ public class ProfileForm extends javax.swing.JFrame {
      */
     public ProfileForm() {
         initComponents();
+    }
+    private Connect db;
+    private User user;
+    
+
+    ProfileForm(Connect db, User user) {
+        initComponents();
+        this.db = db;
+        this.user = user;
+        setLocationRelativeTo(null);
+        if (user != null) {
+            jLabel5.setText(user.getFullName());
+            txtFullName.setText(user.getFullName());
+            txtPhone.setText(user.getPhone());
+            txtCity.setText(user.getCity());
+            txtAddress.setText(user.getAddress());
+        }
     }
 
     /**
@@ -35,7 +52,7 @@ public class ProfileForm extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        btnExit = new javax.swing.JButton();
+        btnExitActionPerformed = new javax.swing.JButton();
         btnCatalog = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
@@ -81,15 +98,17 @@ public class ProfileForm extends javax.swing.JFrame {
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
         jLabel8.setText("Брой поръчки:");
 
-        btnExit.setBackground(new java.awt.Color(242, 232, 236));
-        btnExit.setForeground(new java.awt.Color(115, 38, 77));
-        btnExit.setText("Изход");
-        btnExit.setBorderPainted(false);
+        btnExitActionPerformed.setBackground(new java.awt.Color(242, 232, 236));
+        btnExitActionPerformed.setForeground(new java.awt.Color(115, 38, 77));
+        btnExitActionPerformed.setText("Изход");
+        btnExitActionPerformed.setBorderPainted(false);
+        btnExitActionPerformed.addActionListener(this::btnExitActionPerformedActionPerformed);
 
         btnCatalog.setBackground(new java.awt.Color(242, 232, 255));
         btnCatalog.setForeground(new java.awt.Color(115, 38, 77));
         btnCatalog.setText("Каталог букети");
         btnCatalog.setBorderPainted(false);
+        btnCatalog.addActionListener(this::btnCatalogActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -114,7 +133,7 @@ public class ProfileForm extends javax.swing.JFrame {
                         .addComponent(jLabel8))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(66, 66, 66)
-                        .addComponent(btnExit))
+                        .addComponent(btnExitActionPerformed))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(56, 56, 56)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -138,7 +157,7 @@ public class ProfileForm extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 133, Short.MAX_VALUE)
                 .addComponent(btnCatalog)
                 .addGap(26, 26, 26)
-                .addComponent(btnExit)
+                .addComponent(btnExitActionPerformed)
                 .addGap(43, 43, 43)
                 .addComponent(jLabel8)
                 .addGap(68, 68, 68))
@@ -288,6 +307,22 @@ public class ProfileForm extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnCatalogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCatalogActionPerformed
+        // TODO add your handling code here:
+        MainForm mainForm = new MainForm(db, user);
+        mainForm.setLocationRelativeTo(this);
+        mainForm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnCatalogActionPerformed
+
+    private void btnExitActionPerformedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformedActionPerformed
+        // TODO add your handling code here:
+       for (java.awt.Window window : java.awt.Window.getWindows()) {
+            window.dispose();
+        }
+        new LoginForm(db).setVisible(true);
+    }//GEN-LAST:event_btnExitActionPerformedActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -316,7 +351,7 @@ public class ProfileForm extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancel;
     private javax.swing.JButton btnCatalog;
-    private javax.swing.JButton btnExit;
+    private javax.swing.JButton btnExitActionPerformed;
     private javax.swing.JButton btnSave;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;

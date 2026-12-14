@@ -66,7 +66,7 @@
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="66" max="-2" attributes="0"/>
-                          <Component id="btnExit" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnExitActionPerformed" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="56" max="-2" attributes="0"/>
@@ -96,7 +96,7 @@
                   <EmptySpace pref="133" max="32767" attributes="0"/>
                   <Component id="btnCatalog" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
-                  <Component id="btnExit" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnExitActionPerformed" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="43" max="-2" attributes="0"/>
                   <Component id="jLabel8" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="68" max="-2" attributes="0"/>
@@ -160,7 +160,7 @@
             <Property name="text" type="java.lang.String" value="&#x411;&#x440;&#x43e;&#x439; &#x43f;&#x43e;&#x440;&#x44a;&#x447;&#x43a;&#x438;:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JButton" name="btnExit">
+        <Component class="javax.swing.JButton" name="btnExitActionPerformed">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ec" green="e8" red="f2" type="rgb"/>
@@ -171,6 +171,9 @@
             <Property name="text" type="java.lang.String" value="&#x418;&#x437;&#x445;&#x43e;&#x434;"/>
             <Property name="borderPainted" type="boolean" value="false"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnExitActionPerformedActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnCatalog">
           <Properties>
@@ -183,6 +186,9 @@
             <Property name="text" type="java.lang.String" value="&#x41a;&#x430;&#x442;&#x430;&#x43b;&#x43e;&#x433; &#x431;&#x443;&#x43a;&#x435;&#x442;&#x438;"/>
             <Property name="borderPainted" type="boolean" value="false"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCatalogActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
