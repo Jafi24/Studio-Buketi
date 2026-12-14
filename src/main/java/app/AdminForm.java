@@ -113,7 +113,7 @@ public class AdminForm extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Букет", "Брой", "Сума", "Получател", "Телефон", "Адрес", "Статус", "Дата"
+                "ID", "Получател", "Букет", "Брой", "Сума", "Телефон", "Адрес", "Статус", "Дата"
             }
         ) {
             Class[] types = new Class [] {
