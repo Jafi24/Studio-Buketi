@@ -11,10 +11,6 @@ import java.util.HashSet;
 import java.util.Set;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author cana0
- */
 public class MainForm extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainForm.class.getName());
@@ -778,7 +774,7 @@ public class MainForm extends javax.swing.JFrame {
     
     private void openOrder(javax.swing.JLabel nameLabel, javax.swing.JLabel priceLabel) {
         double price = Double.parseDouble(priceLabel.getText().replaceAll("[^0-9.,]", "").replace(',', '.'));
-        OrderForm orderForm = new OrderForm(nameLabel.getText(), price);
+        OrderForm orderForm = new OrderForm(db, user, nameLabel.getText(), price);
         orderForm.setLocationRelativeTo(this);
         orderForm.setVisible(true);
     }

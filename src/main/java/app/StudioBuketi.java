@@ -4,10 +4,6 @@
 
 package app;
 
-/**
- *
- * @author cana0
- */
 public class StudioBuketi {
 
     public static void main(String[] args) {

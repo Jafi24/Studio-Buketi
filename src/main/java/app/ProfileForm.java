@@ -4,36 +4,88 @@
  */
 package app;
 
-/**
- *
- * @author cana0
- */
-public class ProfileForm extends javax.swing.JFrame {
+  
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProfileForm.class.getName());
+    public class ProfileForm extends javax.swing.JFrame {
 
-    /**
-     * Creates new form ProfileForm
-     */
-    public ProfileForm() {
-        initComponents();
-    }
-    private Connect db;
-    private User user;
-    
+        private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProfileForm.class.getName());
 
-    ProfileForm(Connect db, User user) {
+        
+        public ProfileForm() {
+            initComponents();
+        }
+        private Connect db;
+        private User user;
+
+        public ProfileForm(Connect db, User user) {
         initComponents();
         this.db = db;
         this.user = user;
         setLocationRelativeTo(null);
+        btnCancel.addActionListener(new java.awt.event.ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelActionPerformed(evt);
+            }
+        });
+        loadUserData();
+    }
+
+    private void loadUserData() {
         if (user != null) {
-            jLabel5.setText(user.getFullName());
-            txtFullName.setText(user.getFullName());
-            txtPhone.setText(user.getPhone());
-            txtCity.setText(user.getCity());
-            txtAddress.setText(user.getAddress());
+            txtFullName.setText(user.getFullName() != null ? user.getFullName() : "");
+            txtCity.setText(user.getCity() != null ? user.getCity() : "");
+            txtPhone.setText(user.getPhone() != null ? user.getPhone() : "");
+            txtAddress.setText(user.getAddress() != null ? user.getAddress() : "");
+            if (user.getFullName() != null && !user.getFullName().isBlank()) {
+                jLabel5.setText(user.getFullName());
+            }
         }
+        loadOrdersTable();
+    }
+
+    private void loadOrdersTable() {
+        javax.swing.table.DefaultTableModel model
+                = (javax.swing.table.DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+
+        int count = 0;
+
+        try {
+            if (db == null) {
+                db = new Connect();
+            }
+
+            OrderRepository orderRepo = new OrderRepository(db);
+            java.util.List<Order> orders = (user != null)
+                    ? orderRepo.getOrdersByUser(user.getUserId())
+                    : java.util.Collections.emptyList();
+
+            for (Order order : orders) {
+                model.addRow(new Object[]{
+                    order.getOrderId(),
+                    order.getBouquetName(),
+                    order.getQuantity(),
+                    String.format("%.2f $", order.getTotalPrice()),
+                    order.getRecipientName(),
+                    order.getDeliveryAddress(),
+                    order.getStatus(),
+                    order.getOrderDate()
+                });
+            }
+
+            count = orders.size();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Грешка при зареждане на поръчките: " + ex.getMessage(),
+                    "Грешка",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
+
+        jLabel8.setText("Брой поръчки: " + count);
     }
 
     /**
@@ -194,6 +246,7 @@ public class ProfileForm extends javax.swing.JFrame {
         btnSave.setForeground(new java.awt.Color(255, 255, 255));
         btnSave.setText("Запази промените");
         btnSave.setBorderPainted(false);
+        btnSave.addActionListener(this::btnSaveActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -273,6 +326,7 @@ public class ProfileForm extends javax.swing.JFrame {
         btnCancel.setForeground(new java.awt.Color(160, 50, 60));
         btnCancel.setText("Откажи поръчка");
         btnCancel.setBorderPainted(false);
+        btnCancel.addActionListener(this::btnCancelActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -317,11 +371,93 @@ public class ProfileForm extends javax.swing.JFrame {
 
     private void btnExitActionPerformedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformedActionPerformed
         // TODO add your handling code here:
-       for (java.awt.Window window : java.awt.Window.getWindows()) {
+        for (java.awt.Window window : java.awt.Window.getWindows()) {
             window.dispose();
         }
         new LoginForm(db).setVisible(true);
     }//GEN-LAST:event_btnExitActionPerformedActionPerformed
+
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        if (user == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Няма зареден потребител!");
+            return;
+        }
+
+        String newFullName = txtFullName.getText().trim();
+        String newCity = txtCity.getText().trim();
+        String newPhone = txtPhone.getText().trim();
+        String newAddress = txtAddress.getText().trim();
+
+        if (newFullName.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Моля, въведете име и фамилия.");
+            return;
+        }
+
+        try {
+            if (db == null) {
+                db = new Connect();
+            }
+
+            user.setFullName(newFullName);
+            user.setCity(newCity);
+            user.setPhone(newPhone);
+            user.setAddress(newAddress);
+
+            UserRepository repo = new UserRepository(db);
+            int rowsAffected = repo.updateProfile(user);
+
+            if (rowsAffected > 0) {
+                jLabel5.setText(newFullName);
+                javax.swing.JOptionPane.showMessageDialog(this, "Промените са запазени успешно!");
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Не е намерен запис за обновяване.");
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(this, "Грешка при запис: " + ex.getMessage());
+        }
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSaveActionPerformed
+
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+        if (user == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Няма влязъл потребител.");
+            return;
+        }
+        int row = jTable1.getSelectedRow();
+        if (row < 0) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Изберете поръчка от таблицата.");
+            return;
+        }
+        int orderId = ((Number) jTable1.getValueAt(row, 0)).intValue();
+        String status = String.valueOf(jTable1.getValueAt(row, 6));
+        if (!"Нова".equals(status)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Могат да се откажат само поръчки със статус \"Нова\".");
+            return;
+        }
+        int answer = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Да се откаже ли поръчка №" + orderId + "?", "Потвърждение", javax.swing.JOptionPane.YES_NO_OPTION);
+        if (answer != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+        String sql = "UPDATE Orders SET Status = ? WHERE OrderId = ? AND UserId = ?";
+        try {
+            if (db == null) {
+                db = new Connect();
+            }
+            try (java.sql.PreparedStatement ps = db.getConnection().prepareStatement(sql)) {
+                ps.setString(1, "Отказана");
+                ps.setInt(2, orderId);
+                ps.setInt(3, user.getUserId());
+                ps.executeUpdate();
+            }
+            loadOrdersTable();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(this, "Грешка при отказване: " + ex.getMessage());
+        }
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelActionPerformed
 
     /**
      * @param args the command line arguments

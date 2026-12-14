@@ -12,10 +12,7 @@ import java.util.Arrays;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-/**
- *
- * @author cana0
- */
+
 public class LoginForm extends javax.swing.JFrame {
     private final Connect db;
     private final UserRepository userRepo;

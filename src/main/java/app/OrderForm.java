@@ -4,23 +4,16 @@
  */
 package app;
 
-/**
- *
- * @author Jessica
- */
 public class OrderForm extends javax.swing.JFrame {
+    
+    private Connect db;
+    private User user;
+    private String bouquetName = "";
+    private double price;
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(OrderForm.class.getName());
-
-    /**
-     * Creates new form OrderForm
-     */
     public OrderForm() {
         initComponents();
     }
-
-    private String bouquetName = "";
-    private double price;
 
     public OrderForm(String bouquetName, double price) {
         this();
@@ -28,7 +21,16 @@ public class OrderForm extends javax.swing.JFrame {
         this.price = price;
         setTitle("Поръчка: " + bouquetName + " - " + String.format("%.2f", price) + " $");
     }
+
+    public OrderForm(Connect db, User user, String bouquetName, double price) {
+        this(bouquetName, price);
+        this.db = db;
+        this.user = user;
+    }
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(OrderForm.class.getName());
     
+   
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -177,12 +179,78 @@ public class OrderForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-        String text = "Благодарим за Вашата поръчка!";
-        if (!bouquetName.isEmpty()) {
-            text += "\n" + bouquetName + " - " + String.format("%.2f", price) + " $";
+       String firstName = txtUser.getText().trim();
+        String lastName = txtUser1.getText().trim();
+        String phone = txtUser2.getText().trim();
+        String email = txtUser3.getText().trim();
+        String address = txtUser4.getText().trim();
+
+        if (firstName.isEmpty() || lastName.isEmpty() || address.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Моля, попълнете име, фамилия и адрес за доставка.",
+                    "Липсващи данни",
+                    javax.swing.JOptionPane.WARNING_MESSAGE
+            );
+            return;
         }
-        javax.swing.JOptionPane.showMessageDialog(this, text, "Поръчка", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-        dispose();
+
+        try {
+            if (db == null) {
+                db = new Connect();
+            }
+
+            int userId = (user != null) ? user.getUserId() : 0;
+            String recipientName = (firstName + " " + lastName).trim();
+            String chosenBouquet = (bouquetName != null && !bouquetName.isEmpty()) ? bouquetName : "Букет";
+            int quantity = 1;
+            double totalPrice = price;
+            String currentDate = java.time.LocalDate.now().toString();
+
+            Order order = new Order(
+                    0,
+                    userId,
+                    chosenBouquet,
+                    quantity,
+                    totalPrice,
+                    recipientName,
+                    phone,
+                    email,
+                    address,
+                    "Нова",
+                    currentDate
+            );
+
+            OrderRepository orderRepo = new OrderRepository(db);
+            int rows = orderRepo.addOrder(order);
+
+            if (rows > 0) {
+                String text = "Благодарим за Вашата поръчка!\n"
+                        + chosenBouquet + " - " + String.format("%.2f", totalPrice) + " $";
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        text,
+                        "Поръчка",
+                        javax.swing.JOptionPane.INFORMATION_MESSAGE
+                );
+                dispose();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "Поръчката не беше записана.",
+                        "Грешка",
+                        javax.swing.JOptionPane.ERROR_MESSAGE
+                );
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Грешка при запис на поръчката: " + ex.getMessage(),
+                    "Грешка",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void btnLogin1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogin1ActionPerformed

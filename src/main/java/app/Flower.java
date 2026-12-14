@@ -4,10 +4,7 @@
  */
 package app;
 
-/**
- *
- * @author cana0
- */
+
 public class Flower {
     
 }
