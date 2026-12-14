@@ -6,7 +6,7 @@ package app;
 
 public class OrderForm extends javax.swing.JFrame {
     
-    private Connect db;
+    
     private User user;
     private String bouquetName = "";
     private double price;
@@ -22,9 +22,8 @@ public class OrderForm extends javax.swing.JFrame {
         setTitle("Поръчка: " + bouquetName + " - " + String.format("%.2f", price) + " $");
     }
 
-    public OrderForm(Connect db, User user, String bouquetName, double price) {
+    public OrderForm(User user, String bouquetName, double price) {
         this(bouquetName, price);
-        this.db = db;
         this.user = user;
     }
 
@@ -55,6 +54,7 @@ public class OrderForm extends javax.swing.JFrame {
         txtUser2 = new javax.swing.JTextField();
         txtUser3 = new javax.swing.JTextField();
         txtUser4 = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -92,12 +92,16 @@ public class OrderForm extends javax.swing.JFrame {
         btnLogin1.setBorderPainted(false);
         btnLogin1.addActionListener(this::btnLogin1ActionPerformed);
 
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(120, 120, 130));
+        jLabel6.setText("Въведете данни nа получателя");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(75, Short.MAX_VALUE)
+                .addContainerGap(73, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jLabel5)
@@ -110,13 +114,15 @@ public class OrderForm extends javax.swing.JFrame {
                             .addComponent(jLabel8)
                             .addComponent(jLabel9))
                         .addGap(26, 26, 26)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtUser1, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtUser2, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtUser3, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtUser4, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(154, 154, 154))))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel6)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtUser1, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtUser2, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtUser3, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtUser4, javax.swing.GroupLayout.PREFERRED_SIZE, 203, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(151, 151, 151))))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
@@ -141,7 +147,9 @@ public class OrderForm extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(118, 118, 118)
                 .addComponent(jLabel5)
-                .addGap(32, 32, 32)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel6)
+                .addGap(10, 10, 10)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -165,7 +173,7 @@ public class OrderForm extends javax.swing.JFrame {
                 .addComponent(btnLogin)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLogin1)
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addContainerGap(31, Short.MAX_VALUE))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(layout.createSequentialGroup()
                     .addGap(0, 22, Short.MAX_VALUE)
@@ -196,10 +204,6 @@ public class OrderForm extends javax.swing.JFrame {
         }
 
         try {
-            if (db == null) {
-                db = new Connect();
-            }
-
             int userId = (user != null) ? user.getUserId() : 0;
             String recipientName = (firstName + " " + lastName).trim();
             String chosenBouquet = (bouquetName != null && !bouquetName.isEmpty()) ? bouquetName : "Букет";
@@ -221,12 +225,12 @@ public class OrderForm extends javax.swing.JFrame {
                     currentDate
             );
 
-            OrderRepository orderRepo = new OrderRepository(db);
+            OrderRepository orderRepo = new OrderRepository();
             int rows = orderRepo.addOrder(order);
 
             if (rows > 0) {
                 String text = "Благодарим за Вашата поръчка!\n"
-                        + chosenBouquet + " - " + String.format("%.2f", totalPrice) + " $";
+                        + chosenBouquet + " - " + String.format("%.2f", totalPrice) + " лв.";
                 javax.swing.JOptionPane.showMessageDialog(
                         this,
                         text,
@@ -251,6 +255,7 @@ public class OrderForm extends javax.swing.JFrame {
                     javax.swing.JOptionPane.ERROR_MESSAGE
             );
         }
+    
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void btnLogin1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogin1ActionPerformed
@@ -291,6 +296,7 @@ public class OrderForm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;

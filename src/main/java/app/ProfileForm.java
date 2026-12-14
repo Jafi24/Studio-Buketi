@@ -4,22 +4,19 @@
  */
 package app;
 
-  
+public class ProfileForm extends javax.swing.JFrame {
 
-    public class ProfileForm extends javax.swing.JFrame {
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProfileForm.class.getName());
 
-        private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ProfileForm.class.getName());
-
-        
-        public ProfileForm() {
-            initComponents();
-        }
-        private Connect db;
-        private User user;
-
-        public ProfileForm(Connect db, User user) {
+    public ProfileForm() {
         initComponents();
-        this.db = db;
+    }
+
+    private User user;
+
+    public ProfileForm(User user) {
+        initComponents();
+
         this.user = user;
         setLocationRelativeTo(null);
         btnCancel.addActionListener(new java.awt.event.ActionListener() {
@@ -52,11 +49,8 @@ package app;
         int count = 0;
 
         try {
-            if (db == null) {
-                db = new Connect();
-            }
 
-            OrderRepository orderRepo = new OrderRepository(db);
+            OrderRepository orderRepo = new OrderRepository();
             java.util.List<Order> orders = (user != null)
                     ? orderRepo.getOrdersByUser(user.getUserId())
                     : java.util.Collections.emptyList();
@@ -102,10 +96,10 @@ package app;
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         btnExitActionPerformed = new javax.swing.JButton();
         btnCatalog = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
@@ -143,24 +137,24 @@ package app;
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Ръчно изработени букети");
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel5.setText("Име Фамилия");
-
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
         jLabel8.setText("Брой поръчки:");
 
         btnExitActionPerformed.setBackground(new java.awt.Color(242, 232, 236));
         btnExitActionPerformed.setForeground(new java.awt.Color(115, 38, 77));
-        btnExitActionPerformed.setText("Изход");
+        btnExitActionPerformed.setText("Излез от профила");
         btnExitActionPerformed.setBorderPainted(false);
         btnExitActionPerformed.addActionListener(this::btnExitActionPerformedActionPerformed);
 
-        btnCatalog.setBackground(new java.awt.Color(242, 232, 255));
+        btnCatalog.setBackground(new java.awt.Color(242, 232, 236));
         btnCatalog.setForeground(new java.awt.Color(115, 38, 77));
         btnCatalog.setText("Каталог букети");
         btnCatalog.setBorderPainted(false);
         btnCatalog.addActionListener(this::btnCatalogActionPerformed);
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("Име Фамилия");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -176,22 +170,23 @@ package app;
                                 .addComponent(jLabel1))
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGap(31, 31, 31)
-                                .addComponent(jLabel2))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(73, 73, 73)
-                                .addComponent(jLabel3))))
+                                .addComponent(jLabel2))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(jLabel8))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(66, 66, 66)
+                        .addGap(39, 39, 39)
                         .addComponent(btnExitActionPerformed))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(56, 56, 56)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnCatalog)
-                            .addComponent(jLabel5))))
+                        .addGap(48, 48, 48)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jLabel5)
+                            .addComponent(btnCatalog))))
                 .addContainerGap(39, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jLabel3)
+                .addGap(78, 78, 78))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -206,9 +201,9 @@ package app;
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 133, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 119, Short.MAX_VALUE)
                 .addComponent(btnCatalog)
-                .addGap(26, 26, 26)
+                .addGap(40, 40, 40)
                 .addComponent(btnExitActionPerformed)
                 .addGap(43, 43, 43)
                 .addComponent(jLabel8)
@@ -319,7 +314,7 @@ package app;
             }
         ));
         jTable1.setGridColor(new java.awt.Color(235, 238, 236));
-        jTable1.setSelectionBackground(new java.awt.Color(230, 242, 238));
+        jTable1.setSelectionBackground(new java.awt.Color(115, 38, 77));
         jScrollPane1.setViewportView(jTable1);
 
         btnCancel.setBackground(new java.awt.Color(250, 235, 235));
@@ -363,7 +358,7 @@ package app;
 
     private void btnCatalogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCatalogActionPerformed
         // TODO add your handling code here:
-        MainForm mainForm = new MainForm(db, user);
+        MainForm mainForm = new MainForm(user);
         mainForm.setLocationRelativeTo(this);
         mainForm.setVisible(true);
         this.dispose();
@@ -374,7 +369,7 @@ package app;
         for (java.awt.Window window : java.awt.Window.getWindows()) {
             window.dispose();
         }
-        new LoginForm(db).setVisible(true);
+        new LoginForm().setVisible(true);
     }//GEN-LAST:event_btnExitActionPerformedActionPerformed
 
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
@@ -394,16 +389,13 @@ package app;
         }
 
         try {
-            if (db == null) {
-                db = new Connect();
-            }
 
             user.setFullName(newFullName);
             user.setCity(newCity);
             user.setPhone(newPhone);
             user.setAddress(newAddress);
 
-            UserRepository repo = new UserRepository(db);
+            UserRepository repo = new UserRepository();
             int rowsAffected = repo.updateProfile(user);
 
             if (rowsAffected > 0) {
@@ -431,58 +423,48 @@ package app;
         }
         int orderId = ((Number) jTable1.getValueAt(row, 0)).intValue();
         String status = String.valueOf(jTable1.getValueAt(row, 6));
-        if (!"Нова".equals(status)) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Могат да се откажат само поръчки със статус \"Нова\".");
-            return;
-        }
+
         int answer = javax.swing.JOptionPane.showConfirmDialog(this,
                 "Да се откаже ли поръчка №" + orderId + "?", "Потвърждение", javax.swing.JOptionPane.YES_NO_OPTION);
         if (answer != javax.swing.JOptionPane.YES_OPTION) {
             return;
         }
-        String sql = "UPDATE Orders SET Status = ? WHERE OrderId = ? AND UserId = ?";
         try {
-            if (db == null) {
-                db = new Connect();
-            }
-            try (java.sql.PreparedStatement ps = db.getConnection().prepareStatement(sql)) {
-                ps.setString(1, "Отказана");
-                ps.setInt(2, orderId);
-                ps.setInt(3, user.getUserId());
-                ps.executeUpdate();
-            }
+            OrderRepository orderRepo = new OrderRepository();
+            orderRepo.deleteOrder(orderId);
             loadOrdersTable();
+            javax.swing.JOptionPane.showMessageDialog(this, "Поръчката беше изтрита!");
         } catch (Exception ex) {
             ex.printStackTrace();
-            javax.swing.JOptionPane.showMessageDialog(this, "Грешка при отказване: " + ex.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(this, "Грешка при изтриване: " + ex.getMessage());
         }
 // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+        /**
+         * @param args the command line arguments
          */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
+        public static void main(String args[]) {
+            /* Set the Nimbus look and feel */
+            //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+            /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+             */
+            try {
+                for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                    if ("Nimbus".equals(info.getName())) {
+                        javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                        break;
+                    }
                 }
+            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+                logger.log(java.util.logging.Level.SEVERE, null, ex);
             }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+            //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ProfileForm().setVisible(true));
-    }
+            /* Create and display the form */
+            java.awt.EventQueue.invokeLater(() -> new ProfileForm().setVisible(true));
+        }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancel;

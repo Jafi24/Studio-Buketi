@@ -24,7 +24,7 @@
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" attributes="0">
-              <EmptySpace pref="75" max="32767" attributes="0"/>
+              <EmptySpace pref="73" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
                       <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
@@ -39,14 +39,17 @@
                           <Component id="jLabel9" alignment="1" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="1" attributes="0">
-                          <Component id="txtUser" min="-2" pref="203" max="-2" attributes="0"/>
-                          <Component id="txtUser1" min="-2" pref="203" max="-2" attributes="0"/>
-                          <Component id="txtUser2" min="-2" pref="203" max="-2" attributes="0"/>
-                          <Component id="txtUser3" min="-2" pref="203" max="-2" attributes="0"/>
-                          <Component id="txtUser4" min="-2" pref="203" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="1" attributes="0">
+                              <Component id="txtUser" min="-2" pref="203" max="-2" attributes="0"/>
+                              <Component id="txtUser1" min="-2" pref="203" max="-2" attributes="0"/>
+                              <Component id="txtUser2" min="-2" pref="203" max="-2" attributes="0"/>
+                              <Component id="txtUser3" min="-2" pref="203" max="-2" attributes="0"/>
+                              <Component id="txtUser4" min="-2" pref="203" max="-2" attributes="0"/>
+                          </Group>
                       </Group>
-                      <EmptySpace min="-2" pref="154" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="151" max="-2" attributes="0"/>
                   </Group>
               </Group>
           </Group>
@@ -83,7 +86,9 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="118" max="-2" attributes="0"/>
               <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="txtUser" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -112,7 +117,7 @@
               <Component id="btnLogin" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
               <Component id="btnLogin1" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="35" max="32767" attributes="0"/>
+              <EmptySpace pref="31" max="32767" attributes="0"/>
           </Group>
           <Group type="103" rootIndex="1" groupAlignment="0" attributes="0">
               <Group type="102" attributes="0">
@@ -226,6 +231,17 @@
     <Component class="javax.swing.JTextField" name="txtUser3">
     </Component>
     <Component class="javax.swing.JTextField" name="txtUser4">
+    </Component>
+    <Component class="javax.swing.JLabel" name="jLabel6">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="14" style="2"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="82" green="78" red="78" type="rgb"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="&#x412;&#x44a;&#x432;&#x435;&#x434;&#x435;&#x442;&#x435; &#x434;&#x430;&#x43d;&#x43d;&#x438; n&#x430; &#x43f;&#x43e;&#x43b;&#x443;&#x447;&#x430;&#x442;&#x435;&#x43b;&#x44f;"/>
+      </Properties>
     </Component>
   </SubComponents>
 </Form>

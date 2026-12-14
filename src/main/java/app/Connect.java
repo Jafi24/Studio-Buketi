@@ -4,26 +4,18 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class Connect implements AutoCloseable {
-    private static final String DEFAULT_URL = "jdbc:sqlite:flower_studio.db";
-    private final Connection conn;
+public class Connect {
+    private static final String URL = "jdbc:sqlite:flower_studio.db";
+    private static Connection connection = null;
 
-    public Connect() throws SQLException {
-        this.conn = DriverManager.getConnection(DEFAULT_URL);
+    private Connect() {
+        // Забраняваме създаването на инстанции с new Connect()
     }
 
-    public Connection getConnection() {
-        return conn;
-    }
-
-    @Override
-    public void close() {
-        try {
-            if (conn != null && !conn.isClosed()) {
-                conn.close();
-            }
-        } catch (SQLException ex) {
-            System.err.println(ex.getMessage());
+    public static Connection getConnection() throws SQLException {
+        if (connection == null || connection.isClosed()) {
+            connection = DriverManager.getConnection(URL);
         }
+        return connection;
     }
 }

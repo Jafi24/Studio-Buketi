@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package app;
+
 import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
 import java.nio.file.Files;
@@ -14,33 +15,28 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 public class LoginForm extends javax.swing.JFrame {
-    private final Connect db;
+
     private final UserRepository userRepo;
-
+    
     public LoginForm() {
-        this(createDbSafe());
-    }
-
-    public LoginForm(Connect db) {
-        this.db = db;
-        this.userRepo = new UserRepository(db);
+        this.userRepo = new UserRepository();
         initComponents();
         setLocationRelativeTo(null);
     }
 
-    private static Connect createDbSafe() {
-        try {
-            return new Connect();
-        } catch (SQLException ex) {
-            throw new RuntimeException(ex);
-        }
+    public LoginForm(Connect db) {
+
+        this.userRepo = new UserRepository();
+        initComponents();
+        setLocationRelativeTo(null);
     }
+
+   
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
 
     /**
      * Creates new form LoginForm
      */
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -60,6 +56,7 @@ public class LoginForm extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(253, 248, 250));
@@ -106,6 +103,11 @@ public class LoginForm extends javax.swing.JFrame {
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/bouquet.png"))); // NOI18N
         getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 20, -1, -1));
 
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 2, 12)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(120, 120, 130));
+        jLabel4.setText("admin 1234");
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 360, -1, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -123,7 +125,11 @@ public class LoginForm extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Грешно потребителско име или парола!", "Грешка при вход", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            new MainForm(db, user).setVisible(true);
+            if (user.isAdmin()) {
+                new AdminForm(user).setVisible(true);
+            } else {
+                new MainForm(user).setVisible(true);
+            }
             dispose();
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Грешка в базата", JOptionPane.ERROR_MESSAGE);
@@ -149,7 +155,9 @@ public class LoginForm extends javax.swing.JFrame {
         };
 
         int res = JOptionPane.showConfirmDialog(this, fields, "Регистрация на нов профил", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (res != JOptionPane.OK_OPTION) return;
+        if (res != JOptionPane.OK_OPTION) {
+            return;
+        }
 
         String u = txtNewUser.getText().trim();
         String p = new String(pwdNewPass.getPassword()).trim();
@@ -187,13 +195,7 @@ public class LoginForm extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "Липсва файлът flower_studio.db в главната папка на проекта!", "Грешка", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            try {
-                Connect db = new Connect();
-                Runtime.getRuntime().addShutdownHook(new Thread(db::close));
-                new LoginForm(db).setVisible(true);
-            } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(null, "Грешка при връзка с базата: " + ex.getMessage(), "Грешка", JOptionPane.ERROR_MESSAGE);
-            }
+            new LoginForm().setVisible(true);
         });
     }
 
@@ -203,6 +205,7 @@ public class LoginForm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
